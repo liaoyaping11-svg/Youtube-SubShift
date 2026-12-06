@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+面向英文视频学习者的浏览器插件：支持字幕翻译、视频章节拆分、个性化总结、笔记记录和 TXT 导出，帮助你更轻松地理解英文视频并吸收海外知识。
+
 Turn every YouTube video into a resource for deep learning. YouTube SubShift brings transcripts, bilingual translation, AI overviews, explanations, and timestamped notes into one Chrome side panel, so you can study ideas and language without losing your place.
 
 - Turn captions into a readable, searchable learning resource.
@@ -27,11 +29,11 @@ YouTube SubShift is a bring-your-own-key project installed locally from GitHub. 
 
 You do not need to understand the code or use the command line. Send this message to your coding agent:
 
-> Download or clone this project into a permanent folder I choose, tell me its exact full path, and use that same folder for Chrome's Load unpacked step. If I need a suggestion during this first installation, offer `~/Documents/youtube-digest` on macOS or Linux, or `%USERPROFILE%\Documents\youtube-digest` on Windows, but do not assume either path. Walk me through installation and setup in simple terms. https://github.com/zarazhangrui/youtube-digest
+> Download or clone this project into a permanent folder I choose, tell me its exact full path, and use that same folder for Chrome's Load unpacked step. If I need a suggestion during this first installation, offer `~/Documents/youtube-subshift` on macOS or Linux, or `%USERPROFILE%\Documents\youtube-subshift` on Windows, but do not assume either path. Walk me through installation and setup in simple terms. https://github.com/liaoyaping11-svg/Youtube-SubShift-
 
 Your agent should:
 
-1. Ask where you want to keep the project, download or clone it there, and tell you the exact full path. If you want a suggestion, it can offer `~/Documents/youtube-digest` on macOS or Linux, or `%USERPROFILE%\Documents\youtube-digest` on Windows.
+1. Ask where you want to keep the project, download or clone it there, and tell you the exact full path. If you want a suggestion, it can offer `~/Documents/youtube-subshift` on macOS or Linux, or `%USERPROFILE%\Documents\youtube-subshift` on Windows.
 2. Open the official Supadata and DeepSeek pages below and help you create your own accounts.
 3. Walk you through selecting the exact project folder you chose in Chrome with **Load unpacked**.
 4. Show you where to enter your API keys in the extension's **Settings** page.
@@ -45,9 +47,9 @@ Never paste an API key into an AI chat, source file, screenshot, or public messa
 
 If you prefer to do it yourself:
 
-1. Open [github.com/zarazhangrui/youtube-digest](https://github.com/zarazhangrui/youtube-digest).
+1. Open [github.com/liaoyaping11-svg/Youtube-SubShift-](https://github.com/liaoyaping11-svg/Youtube-SubShift-).
 2. Choose **Code**, then **Download ZIP**.
-3. Choose a permanent folder and unzip the project there. Optional suggestions are `~/Documents/youtube-digest` on macOS or Linux, or `%USERPROFILE%\Documents\youtube-digest` on Windows. You may use a different folder.
+3. Choose a permanent folder and unzip the project there. Optional suggestions are `~/Documents/youtube-subshift` on macOS or Linux, or `%USERPROFILE%\Documents\youtube-subshift` on Windows. You may use a different folder.
 4. In Chrome, open `chrome://extensions`.
 5. Turn on **Developer mode**.
 6. Click **Load unpacked**.
