@@ -21,8 +21,8 @@ test("manifest uses minimized install-time permissions", () => {
 });
 
 test("release copy documents current scope without em dashes", () => {
-  const readme = read("README.md");
-  const chineseReadme = read("README.zh-CN.md");
+  const readme = read("README.en.md");
+  const chineseReadme = read("README.md");
   const manifest = JSON.parse(read("manifest.json"));
   const packageJson = JSON.parse(read("package.json"));
 
@@ -39,6 +39,9 @@ test("release copy documents current scope without em dashes", () => {
     /\bYT Digest\b/,
   );
   assert.match(readme, /^# YouTube SubShift$/m);
+  assert.match(chineseReadme, /^\[简体中文\]\(README\.md\) \| \[English\]\(README\.en\.md\)$/m);
+  assert.doesNotMatch(chineseReadme, /bilibili\.com|演示和教学视频|!\[[^\]]*\]\([^)]*demo/i);
+  assert.doesNotMatch(readme, /!\[[^\]]*\]\([^)]*demo/i);
   assert.match(
     readme,
     /Turn every YouTube video into a resource for deep learning\./,
