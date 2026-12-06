@@ -134,22 +134,22 @@ With the current native-only behavior, the free tier can cover roughly 100 trans
 
 DeepSeek usage is separate from Supadata. YouTube SubShift does not collect payments or resell access. Set spending limits and monitor both accounts.
 
-## DeepSeek V4 Flash pricing
+## DeepSeek V4.1 Flash pricing
 
-As of August 27, 2026, DeepSeek lists these USD prices per 1 million tokens on its official [pricing page](https://api-docs.deepseek.com/quick_start/pricing/):
+As of December 6, 2026, DeepSeek lists these USD prices per 1 million tokens for DeepSeek V4.1 Flash on its official [pricing page](https://api-docs.deepseek.com/quick_start/pricing/). The legacy `deepseek-v4-flash` model name has been retired, but it currently routes to V4.1 Flash and is billed at the Flash price:
 
 | Token type | Off-peak | Peak |
 | --- | ---: | ---: |
-| Cache-hit input | $0.007 | $0.014 |
-| Cache-miss input | $0.22 | $0.44 |
-| Output | $0.66 | $1.32 |
+| Cache-hit input | $0.003 | $0.006 |
+| Cache-miss input | $0.15 | $0.30 |
+| Output | $0.60 | $1.20 |
 
-Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday. All other hours use off-peak rates.
+Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday, excluding Chinese public holidays. Weekends, Chinese public holidays, and all other hours use off-peak rates.
 
 A measured 20-minute English talk used about **32,600 input tokens** and an estimated **3,500 to 4,500 output tokens** across 43 small translation batches. At current prices, translating the full video costs approximately:
 
-- **Off-peak: $0.003 to $0.010 USD**.
-- **Peak: $0.005 to $0.020 USD**.
+- **Off-peak: $0.002 to $0.008 USD**.
+- **Peak: $0.004 to $0.016 USD**.
 
 The lower end assumes most repeated input hits DeepSeek's cache. The upper end assumes cache misses. Translation is lazy and cached, so translating only part of a video costs less. Check the official page before relying on these prices.
 
