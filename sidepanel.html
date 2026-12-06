@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube SubShift</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <!-- Note: the panel's own "YouTube SubShift" title is shown by Chrome's side-panel
+         title bar, so we don't repeat a logo here. -->
+    <div class="header">
+      <div class="header-top">
+        <!-- Video info -->
+        <div class="video-info" id="videoInfo" style="display: none">
+          <div class="video-title" id="videoTitle"></div>
+          <div class="video-channel" id="videoChannel"></div>
+        </div>
+        <div class="header-actions">
+          <button
+            class="settings-btn"
+            id="settingsBtn"
+            type="button"
+            data-i18n="settings"
+            title="Open YouTube SubShift settings"
+            aria-label="Open YouTube SubShift settings"
+          >
+            Settings
+          </button>
+          <div
+            class="global-language-dropdown"
+            id="transcriptModeControl"
+            aria-label="Content language"
+          >
+            <button
+              class="lang-dropdown-trigger"
+              type="button"
+              id="langDropdownTrigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span class="lang-dropdown-current" id="langDropdownCurrent">English</span>
+              <svg class="lang-dropdown-caret" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span
+                class="translation-spinner"
+                id="langSpinner"
+                aria-label="Translating"
+              ></span>
+            </button>
+            <div
+              class="lang-dropdown-menu"
+              id="langDropdownMenu"
+              role="listbox"
+              hidden
+            >
+              <button
+                class="lang-dropdown-item active"
+                type="button"
+                role="option"
+                aria-selected="true"
+                data-lang-mode="original"
+              >
+                <span class="lang-dropdown-item-label" data-i18n="langEnglish">English</span>
+                <svg class="lang-dropdown-check" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3.5 8 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button
+                class="lang-dropdown-item"
+                type="button"
+                role="option"
+                aria-selected="false"
+                data-lang-mode="zh"
+              >
+                <span class="lang-dropdown-item-label" data-i18n="langSimplifiedChinese">简体中文</span>
+                <svg class="lang-dropdown-check" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3.5 8 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button
+                class="lang-dropdown-item"
+                type="button"
+                role="option"
+                aria-selected="false"
+                data-lang-mode="bilingual"
+              >
+                <span class="lang-dropdown-item-label" data-i18n="langBilingual">双语对照</span>
+                <svg class="lang-dropdown-check" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3.5 8 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab navigation -->
+      <div class="tabs" id="tabsNav">
+        <button class="tab active" data-tab="transcript" data-i18n="tabTranscript">Transcript</button>
+        <button class="tab" data-tab="overview" data-i18n="tabOverview">Overview</button>
+        <button class="tab" data-tab="summary" data-i18n="tabSummary">Summary</button>
+        <button class="tab" data-tab="notes" data-i18n="tabNotes">Notes</button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content" id="contentArea">
+      <!-- WELCOME STATE -->
+      <div id="welcomeState" class="welcome-container" style="display: none">
+        <div class="welcome-icon" aria-hidden="true"></div>
+        <div class="welcome-title" data-i18n="welcomeTitle">Ready to SubShift</div>
+        <div class="welcome-desc" data-i18n="welcomeDesc">
+          Navigate to a YouTube video and click the extension icon to get an
+          AI-powered SubShift.
+        </div>
+      </div>
+
+      <!-- LOADING STATE -->
+      <div id="loadingState" style="display: none">
+        <div class="loading-container">
+          <div class="loading-bar"></div>
+          <div class="loading-text" id="loadingText" data-i18n="loadingFetching">Fetching transcript</div>
+          <div class="loading-subtext" id="loadingSubtext" data-i18n="loadingExtracting">
+            Extracting captions from video...
+          </div>
+        </div>
+      </div>
+
+      <!-- ERROR STATE -->
+      <div id="errorState" style="display: none">
+        <div class="error-container">
+          <div class="error-icon" aria-hidden="true">!</div>
+          <div class="error-title" id="errorTitle" data-i18n="errorTitle">Error</div>
+          <div class="error-message" id="errorMessage" data-i18n="errorMessage">
+            Something went wrong.
+          </div>
+          <button class="error-btn" id="errorBtn" data-i18n="errorBtnRetry">Try Again</button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="resultsState">
+        <!-- TAB: Transcript (default - no LLM required) -->
+        <div class="tab-panel active" data-panel="transcript">
+          <div class="section">
+            <div class="transcript-toolbar">
+              <div class="transcript-search" role="search">
+                <svg
+                  class="transcript-search-icon"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <circle cx="8.5" cy="8.5" r="5.5"></circle>
+                  <path d="m12.5 12.5 4 4"></path>
+                </svg>
+                <input
+                  class="transcript-search-input"
+                  id="transcriptSearchInput"
+                  type="search"
+                  data-i18n-placeholder="searchPlaceholder"
+                  placeholder="Search words or phrases"
+                  aria-label="Search transcript"
+                  aria-controls="transcriptList"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  class="transcript-search-clear"
+                  id="transcriptSearchClearBtn"
+                  type="button"
+                  aria-label="Clear transcript search"
+                  title="Clear search"
+                  hidden
+                >
+                  &times;
+                </button>
+                <output
+                  class="transcript-search-count"
+                  id="transcriptSearchCount"
+                  aria-live="polite"
+                ></output>
+                <div
+                  class="transcript-search-nav"
+                  role="group"
+                  aria-label="Search results"
+                >
+                  <button
+                    id="transcriptSearchPrevBtn"
+                    type="button"
+                    aria-label="Previous transcript match"
+                    title="Previous match (Shift + Enter)"
+                    disabled
+                  >
+                    &#8593;
+                  </button>
+                  <button
+                    id="transcriptSearchNextBtn"
+                    type="button"
+                    aria-label="Next transcript match"
+                    title="Next match (Enter)"
+                    disabled
+                  >
+                    &#8595;
+                  </button>
+                </div>
+              </div>
+              <div class="transcript-actions">
+                <button class="enhance-btn" id="copyTranscriptBtn" data-i18n="btnCopy">Copy</button>
+                <button class="enhance-btn" id="exportTranscriptBtn" data-i18n="btnExport">
+                  Export
+                </button>
+              </div>
+            </div>
+            <div id="transcriptList"></div>
+          </div>
+        </div>
+
+        <!-- TAB: Overview (chapters + key quotes) - requires LLM -->
+        <div class="tab-panel" data-panel="overview">
+          <!-- Chapters -->
+          <div class="section">
+            <div class="section-title" data-i18n="sectionChapters">Chapters</div>
+            <ul class="chapter-list" id="chapterList">
+              <li
+                class="chapter-item"
+                style="
+                  color: var(--text-muted);
+                  cursor: default;
+                  border-color: var(--border);
+                "
+                data-i18n="chaptersEmpty"
+              >
+                Chapters will appear here
+              </li>
+            </ul>
+          </div>
+
+          <!-- Key Quotes -->
+          <div class="section">
+            <div class="section-title" data-i18n="sectionKeyQuotes">Key Quotes</div>
+            <div id="quotesList">
+              <div
+                class="quote-item"
+                style="
+                  color: var(--text-muted);
+                  border-left-color: var(--border);
+                  cursor: default;
+                "
+              >
+                <div class="quote-text" style="font-style: normal" data-i18n="quotesEmpty">
+                  Quotes will be extracted when you view this tab...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Summary — generated independently on first open -->
+        <div class="tab-panel" data-panel="summary">
+          <div class="section">
+            <div class="section-title" data-i18n="sectionSummary">Summary</div>
+            <div class="summary-list" id="summaryContent">
+              <div class="summary-empty" data-i18n="summaryEmpty">Open this tab to generate a beginner-friendly summary.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Notes -->
+        <div class="tab-panel" data-panel="notes">
+          <div class="section">
+            <div class="section-header">
+              <div class="section-title" data-i18n="sectionSavedNotes">Saved Notes</div>
+              <div class="notes-filter">
+                <button
+                  class="enhance-btn active"
+                  id="notesFilterThis"
+                  aria-pressed="true"
+                  data-i18n="notesFilterThis"
+                >
+                  This Video
+                </button>
+                <button
+                  class="enhance-btn"
+                  id="notesFilterAll"
+                  aria-pressed="false"
+                  data-i18n="notesFilterAll"
+                >
+                  All Notes
+                </button>
+              </div>
+            </div>
+            <p class="notes-intro" id="notesIntro" data-i18n="notesIntro">
+              Move your mouse over the video and click Note to save a
+              timestamped note, or press the "n" key while the video is focused.
+            </p>
+            <div id="notesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-scroll follow button — appears when user scrolls away from playback position -->
+    <button
+      class="follow-playback-btn"
+      id="followPlaybackBtn"
+      style="display: none"
+      type="button"
+      aria-label="Back to current playback position"
+      data-i18n-aria-label="followPlayback"
+    >
+      <span class="follow-playback-content">
+        <svg class="follow-playback-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10 20H6a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7M7 7h8M7 11h5" />
+          <path d="m16 14-3 3 3 3M13 17h7a3 3 0 0 1 0 6h-2" />
+        </svg>
+        <span class="follow-playback-label" data-i18n="followPlayback">Back to current playback position</span>
+      </span>
+    </button>
+
+    <script src="settings.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
